@@ -78,7 +78,7 @@ import SocialIcon from './SocialIcon.vue'
   padding: 0.35rem 0.8rem;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-muted);
@@ -121,7 +121,7 @@ h1 {
   height: 44px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background: #fff;
+  background: var(--surface);
   color: var(--text-muted);
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
@@ -161,7 +161,7 @@ h1 {
   align-items: center;
   gap: 0.75rem;
   padding: 0.85rem 1.1rem;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   box-shadow: var(--shadow-md);
@@ -189,7 +189,7 @@ h1 {
   margin-top: 4.5rem;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
   overflow: hidden;
 }
 .hero__stats > div {

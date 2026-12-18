@@ -79,7 +79,7 @@ onBeforeUnmount(() => {
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
   overflow: hidden;
   text-align: left;
   font: inherit;
@@ -129,8 +129,8 @@ onBeforeUnmount(() => {
   margin-bottom: 0.5rem;
   padding: 0.15rem 0.5rem;
   border-radius: 6px;
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--badge-bg);
+  color: var(--badge-fg);
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;

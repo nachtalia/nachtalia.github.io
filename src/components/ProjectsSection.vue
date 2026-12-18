@@ -51,7 +51,7 @@ import SocialIcon from './SocialIcon.vue'
   flex-direction: column;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
   overflow: hidden;
   transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
@@ -122,7 +122,7 @@ import SocialIcon from './SocialIcon.vue'
   right: 0.75rem;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
   color: var(--primary);
   font-size: 0.72rem;
   font-weight: 700;

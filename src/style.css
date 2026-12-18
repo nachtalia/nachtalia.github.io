@@ -14,10 +14,44 @@
   --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12);
   --radius: 12px;
+  --surface: #ffffff;
+  --nav-bg: rgba(255, 255, 255, 0.85);
+  --on-primary: #ffffff;
+  --mark-bg: #0f172a;
+  --contact-bg: #0f172a;
+  --badge-bg: #fef3c7;
+  --badge-fg: #92400e;
+  --icon-tile: #f1f5f9;
   --font-heading: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur: 220ms;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --primary: #38bdf8;
+  --primary-hover: #7dd3fc;
+  --primary-dark: #0b1120;
+  --primary-soft: rgba(56, 189, 248, 0.14);
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --bg: #0b1120;
+  --bg-alt: #0f172a;
+  --surface: #131c31;
+  --muted: #1e293b;
+  --border: #1f2a40;
+  --nav-bg: rgba(11, 17, 32, 0.85);
+  --on-primary: #0b1120;
+  --mark-bg: #38bdf8;
+  --contact-bg: #131c31;
+  --badge-bg: rgba(251, 191, 36, 0.16);
+  --badge-fg: #fcd34d;
+  --icon-tile: #e2e8f0;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
 }
 
 *,
@@ -38,6 +72,9 @@ body {
   color: var(--text);
   background: var(--bg);
   line-height: 1.65;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -151,14 +188,14 @@ button {
 }
 .btn--primary {
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
   box-shadow: 0 4px 12px rgba(3, 105, 161, 0.25);
 }
 .btn--primary:hover {
   background: var(--primary-hover);
 }
 .btn--ghost {
-  background: #fff;
+  background: var(--surface);
   border-color: var(--border);
   color: var(--text);
 }

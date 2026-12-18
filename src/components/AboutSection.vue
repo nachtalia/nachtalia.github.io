@@ -57,7 +57,7 @@ const facts = [
   padding: 1rem;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
 }
 .about__facts svg {
   flex: none;

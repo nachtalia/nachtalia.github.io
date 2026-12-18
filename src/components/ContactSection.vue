@@ -40,7 +40,7 @@ import SocialIcon from './SocialIcon.vue'
   border-radius: 16px;
   background:
     radial-gradient(600px 300px at 100% 0%, rgba(56, 189, 248, 0.22), transparent 60%),
-    var(--primary-dark);
+    var(--contact-bg);
   color: #fff;
 }
 .contact h2 {

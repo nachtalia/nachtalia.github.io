@@ -44,7 +44,7 @@ import { skills, otherSkills } from '../data/portfolio'
   padding: 1.25rem 1.5rem;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 .skill:hover {
@@ -57,7 +57,7 @@ import { skills, otherSkills } from '../data/portfolio'
   height: 44px;
   padding: 9px;
   border-radius: 10px;
-  background: var(--bg-alt);
+  background: var(--icon-tile);
 }
 .skill strong {
   display: block;

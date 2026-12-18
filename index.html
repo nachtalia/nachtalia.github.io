@@ -6,6 +6,17 @@
     <title>John Vincent Paragas — Web Developer</title>
     <meta name="description" content="Portfolio of John Vincent F. Paragas, BSIT graduate and web developer working with Laravel, Vue, Quasar and Node.js." />
     <link rel="icon" type="image/svg+xml" href="/icons/vuedotjs.svg" />
+    <script>
+      // Set the theme before first paint to avoid a flash of the wrong colours.
+      ;(function () {
+        var t = null
+        try { t = localStorage.getItem('theme') } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.dataset.theme = t
+      })()
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />

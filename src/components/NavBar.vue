@@ -1,6 +1,10 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { profile } from '../data/portfolio'
+import { useTheme } from '../composables/useTheme'
+import SocialIcon from './SocialIcon.vue'
+
+const { theme, toggle: toggleTheme } = useTheme()
 
 const links = [
   { id: 'about', label: 'About' },
@@ -47,7 +51,16 @@ onBeforeUnmount(() => {
         <span>{{ profile.shortName }}</span>
       </a>
 
-      <button
+      <div class="nav__actions">
+        <button
+          class="nav__theme"
+          :aria-label="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+          :title="theme === 'dark' ? 'Light mode' : 'Dark mode'"
+          @click="toggleTheme"
+        >
+          <SocialIcon :name="theme === 'dark' ? 'sun' : 'moon'" />
+        </button>
+        <button
         class="nav__toggle"
         :aria-expanded="open"
         aria-controls="nav-menu"
@@ -55,7 +68,8 @@ onBeforeUnmount(() => {
         @click="open = !open"
       >
         <span :class="{ open }"></span>
-      </button>
+        </button>
+      </div>
 
       <nav id="nav-menu" class="nav__links" :class="{ 'nav__links--open': open }">
         <a
@@ -82,7 +96,7 @@ onBeforeUnmount(() => {
   border-bottom: 1px solid transparent;
 }
 .nav--scrolled {
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--nav-bg);
   backdrop-filter: saturate(180%) blur(12px);
   border-bottom-color: var(--border);
 }
@@ -105,13 +119,22 @@ onBeforeUnmount(() => {
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: var(--primary-dark);
+  background: var(--mark-bg);
+  color: var(--on-primary);
   font-family: var(--font-heading);
-  color: #fff;
   font-size: 0.8rem;
   letter-spacing: 0.02em;
 }
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  order: 3;
+  margin-left: 0.5rem;
+}
 .nav__links {
+  order: 2;
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -133,6 +156,25 @@ onBeforeUnmount(() => {
 }
 .nav__cta {
   margin-left: 0.75rem;
+}
+.nav__theme {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-muted);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.nav__theme:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.nav__theme svg {
+  width: 20px;
+  height: 20px;
 }
 .nav__toggle {
   display: none;
@@ -188,7 +230,7 @@ onBeforeUnmount(() => {
     flex-direction: column;
     align-items: stretch;
     padding: 0.75rem 1.25rem 1.25rem;
-    background: #fff;
+    background: var(--surface);
     border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow-md);
     display: none;
