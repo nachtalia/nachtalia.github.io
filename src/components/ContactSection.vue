@@ -6,9 +6,9 @@ import SocialIcon from './SocialIcon.vue'
 <template>
   <section id="contact" class="section section--alt">
     <div class="container">
-      <div class="contact" v-reveal>
+      <div class="contact hud-frame" v-reveal>
         <div>
-          <p class="eyebrow eyebrow--light">Contact</p>
+          <p class="eyebrow eyebrow--light">05 // Contact</p>
           <h2>Let's build something together.</h2>
           <p class="contact__sub">
             I'm open to junior developer roles, internships and freelance projects. The fastest way to reach me is
@@ -37,10 +37,14 @@ import SocialIcon from './SocialIcon.vue'
   gap: 3rem;
   align-items: center;
   padding: 3.5rem;
-  border-radius: 16px;
+  border-radius: var(--radius);
   background:
-    radial-gradient(600px 300px at 100% 0%, rgba(56, 189, 248, 0.22), transparent 60%),
+    linear-gradient(rgba(0, 229, 255, 0.06) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(0, 229, 255, 0.06) 1px, transparent 1px) 0 0 / 32px 32px,
+    radial-gradient(600px 300px at 100% 0%, rgba(0, 229, 255, 0.18), transparent 60%),
     var(--contact-bg);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  box-shadow: 0 0 40px rgba(0, 229, 255, 0.08);
   color: #fff;
 }
 .contact h2 {
@@ -62,7 +66,7 @@ import SocialIcon from './SocialIcon.vue'
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.25rem;
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #fff;

@@ -100,6 +100,18 @@ onBeforeUnmount(() => {
   backdrop-filter: saturate(180%) blur(12px);
   border-bottom-color: var(--border);
 }
+/* glowing HUD rule under the bar */
+.nav--scrolled::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary) 50%, transparent);
+  opacity: 0.6;
+  box-shadow: var(--glow);
+}
 .nav__inner {
   display: flex;
   align-items: center;
@@ -110,7 +122,10 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-weight: 700;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--text);
 }
 .nav__mark {
@@ -118,12 +133,13 @@ onBeforeUnmount(() => {
   place-items: center;
   width: 34px;
   height: 34px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--mark-bg);
   color: var(--on-primary);
   font-family: var(--font-heading);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   letter-spacing: 0.02em;
+  box-shadow: var(--glow);
 }
 .nav__actions {
   display: flex;
@@ -141,9 +157,11 @@ onBeforeUnmount(() => {
 }
 .nav__links a:not(.btn) {
   padding: 0.5rem 0.85rem;
-  border-radius: 6px;
-  font-size: 0.925rem;
+  border-radius: var(--radius);
+  font-size: 0.75rem;
   font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--text-muted);
   transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
 }
@@ -153,6 +171,8 @@ onBeforeUnmount(() => {
 .nav__links a.active {
   color: var(--primary);
   background: var(--primary-soft);
+  text-shadow: var(--glow-text);
+  box-shadow: inset 0 -1px 0 var(--primary);
 }
 .nav__cta {
   margin-left: 0.75rem;
@@ -163,7 +183,7 @@ onBeforeUnmount(() => {
   width: 44px;
   height: 44px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text-muted);
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);

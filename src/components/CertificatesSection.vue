@@ -25,7 +25,7 @@ onBeforeUnmount(() => {
   <section id="certificates" class="section">
     <div class="container">
       <div class="section-head" v-reveal>
-        <p class="eyebrow">Certifications</p>
+        <p class="eyebrow">04 // Certifications</p>
         <h2 class="section-title">Credentials</h2>
         <p class="section-sub">Certified by the Technical Education and Skills Development Authority (TESDA).</p>
       </div>
@@ -34,7 +34,7 @@ onBeforeUnmount(() => {
         <button
           v-for="(c, i) in certificates"
           :key="c.title"
-          class="cert"
+          class="cert hud-frame"
           :class="{ 'cert--featured': c.featured }"
           v-reveal="(i % 3) * 60"
           @click="selected = c"
@@ -78,9 +78,8 @@ onBeforeUnmount(() => {
   flex-direction: column;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--surface);
-  overflow: hidden;
   text-align: left;
   font: inherit;
   color: inherit;
@@ -88,9 +87,9 @@ onBeforeUnmount(() => {
   transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .cert:hover {
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--glow-box);
   transform: translateY(-3px);
-  border-color: var(--primary);
+  border-color: var(--line);
 }
 .cert__thumb {
   aspect-ratio: 16 / 11;
@@ -128,7 +127,8 @@ onBeforeUnmount(() => {
   display: inline-block;
   margin-bottom: 0.5rem;
   padding: 0.15rem 0.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius);
+  border: 1px solid currentColor;
   background: var(--badge-bg);
   color: var(--badge-fg);
   font-size: 0.72rem;
@@ -156,7 +156,7 @@ onBeforeUnmount(() => {
 }
 .lightbox img {
   max-height: calc(100vh - 8rem);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: #fff;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
 }

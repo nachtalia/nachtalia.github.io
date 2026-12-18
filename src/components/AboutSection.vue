@@ -12,13 +12,13 @@ const facts = [
   <section id="about" class="section section--alt">
     <div class="container about">
       <div v-reveal>
-        <p class="eyebrow">About</p>
+        <p class="eyebrow">01 // About</p>
         <h2 class="section-title">Developer focused on useful, well-built software</h2>
       </div>
       <div class="about__body" v-reveal="100">
         <p v-for="(para, i) in profile.about" :key="i">{{ para }}</p>
         <ul class="about__facts">
-          <li v-for="f in facts" :key="f.label">
+          <li v-for="f in facts" :key="f.label" class="hud-frame">
             <SocialIcon :name="f.icon" />
             <div>
               <span>{{ f.label }}</span>
@@ -56,7 +56,7 @@ const facts = [
   gap: 0.75rem;
   padding: 1rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--surface);
 }
 .about__facts svg {

@@ -1,56 +1,77 @@
+/*
+ * Design system: HUD / Sci-Fi FUI (ui-ux-pro-max)
+ * Thin 1px neon lines, corner brackets, monospaced type, glow on interaction,
+ * grid + scanline backdrop. Accessibility requirements from the style entry:
+ * 4.5:1 text contrast, keyboard support, visible focus, reduced-motion fallback.
+ */
 :root {
-  /* Design system: Minimalism & Swiss Style (ui-ux-pro-max) — navy + blue CTA */
-  --primary: #0369a1; /* accent / CTA */
-  --primary-hover: #075985;
-  --primary-dark: #0f172a; /* navy */
-  --primary-soft: #e0f2fe;
-  --text: #020617;
-  --text-muted: #475569;
-  --bg: #ffffff;
-  --bg-alt: #f8fafc;
-  --muted: #e8ecf1;
-  --border: #e2e8f0;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12);
-  --radius: 12px;
-  --surface: #ffffff;
-  --nav-bg: rgba(255, 255, 255, 0.85);
+  /* light HUD — deeper holographic blue so text keeps 4.5:1 on white */
+  --primary: #0059b3;
+  --primary-hover: #00478f;
+  --primary-dark: #0b1220;
+  --primary-soft: rgba(0, 89, 179, 0.08);
+  --accent-2: #0080ff;
+  --text: #0b1220;
+  --text-muted: #46536a;
+  --bg: #eef3f8;
+  --bg-alt: #e6edf5;
+  --muted: #dde6f0;
+  --border: rgba(0, 89, 179, 0.18);
+  --line: rgba(0, 89, 179, 0.55);
+  --surface: rgba(255, 255, 255, 0.78);
+  --nav-bg: rgba(238, 243, 248, 0.82);
   --on-primary: #ffffff;
-  --mark-bg: #0f172a;
-  --contact-bg: #0f172a;
-  --badge-bg: #fef3c7;
+  --mark-bg: #0b1220;
+  --contact-bg: #0b1220;
+  --badge-bg: rgba(180, 83, 9, 0.1);
   --badge-fg: #92400e;
-  --icon-tile: #f1f5f9;
-  --font-heading: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --icon-tile: #f4f8fc;
+  --grid: rgba(0, 89, 179, 0.07);
+  --scan: rgba(0, 89, 179, 0.025);
+  --glow: 0 0 0 transparent;
+  --glow-text: none;
+  --glow-box: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 89, 179, 0.12);
+  --shadow-sm: 0 1px 2px rgba(11, 18, 32, 0.06);
+  --shadow-md: 0 4px 12px rgba(11, 18, 32, 0.08);
+  --shadow-lg: 0 12px 28px rgba(11, 18, 32, 0.12);
+  --radius: 4px;
+  --font-heading: 'Share Tech Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-body: 'Fira Code', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur: 220ms;
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --primary: #38bdf8;
-  --primary-hover: #7dd3fc;
-  --primary-dark: #0b1120;
-  --primary-soft: rgba(56, 189, 248, 0.14);
-  --text: #e2e8f0;
+  /* dark HUD — neon cyan on near-black (skill palette: bg #0B0B10, launch blue #3B82F6) */
+  --primary: #00e5ff;
+  --primary-hover: #7df3ff;
+  --primary-dark: #05060a;
+  --primary-soft: rgba(0, 229, 255, 0.08);
+  --accent-2: #3b82f6;
+  --text: #e6f1ff;
   --text-muted: #94a3b8;
-  --bg: #0b1120;
-  --bg-alt: #0f172a;
-  --surface: #131c31;
-  --muted: #1e293b;
-  --border: #1f2a40;
-  --nav-bg: rgba(11, 17, 32, 0.85);
-  --on-primary: #0b1120;
-  --mark-bg: #38bdf8;
-  --contact-bg: #131c31;
-  --badge-bg: rgba(251, 191, 36, 0.16);
+  --bg: #0b0b10;
+  --bg-alt: #0d0f16;
+  --muted: #16181f;
+  --border: rgba(0, 229, 255, 0.16);
+  --line: rgba(0, 229, 255, 0.6);
+  --surface: rgba(14, 20, 30, 0.72);
+  --nav-bg: rgba(11, 11, 16, 0.78);
+  --on-primary: #021014;
+  --mark-bg: #00e5ff;
+  --contact-bg: #090c12;
+  --badge-bg: rgba(251, 191, 36, 0.12);
   --badge-fg: #fcd34d;
-  --icon-tile: #e2e8f0;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.45);
+  --icon-tile: #e6f1ff;
+  --grid: rgba(0, 229, 255, 0.055);
+  --scan: rgba(255, 255, 255, 0.018);
+  --glow: 0 0 12px rgba(0, 229, 255, 0.45);
+  --glow-text: 0 0 18px rgba(0, 229, 255, 0.45);
+  --glow-box: 0 0 0 1px var(--line), 0 0 24px rgba(0, 229, 255, 0.18);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
 
@@ -69,13 +90,30 @@ html {
 
 body {
   font-family: var(--font-body);
+  font-size: 0.95rem;
   color: var(--text);
-  background: var(--bg);
-  line-height: 1.65;
+  background-color: var(--bg);
+  /* HUD grid */
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-attachment: fixed;
+  line-height: 1.7;
   transition:
     background-color var(--dur) var(--ease),
     color var(--dur) var(--ease);
   -webkit-font-smoothing: antialiased;
+}
+
+/* scanlines */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, var(--scan) 0 1px, transparent 1px 3px);
 }
 
 img {
@@ -93,7 +131,9 @@ h1,
 h2,
 h3 {
   font-family: var(--font-heading);
-  line-height: 1.2;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0;
 }
 
 a,
@@ -102,15 +142,21 @@ button {
   touch-action: manipulation;
 }
 
+::selection {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
 .skip-link {
   position: absolute;
   left: 1rem;
   top: -100px;
   z-index: 200;
   padding: 0.6rem 1rem;
-  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: var(--primary-dark);
-  color: #fff;
+  color: #e6f1ff;
   font-weight: 600;
 }
 .skip-link:focus {
@@ -119,7 +165,8 @@ button {
 
 :focus-visible {
   outline: 2px solid var(--primary);
-  outline-offset: 2px;
+  outline-offset: 3px;
+  box-shadow: var(--glow);
 }
 
 .container {
@@ -130,50 +177,103 @@ button {
 }
 
 .section {
-  padding: 96px 0;
+  position: relative;
+  padding: 104px 0;
 }
 .section--alt {
-  background: var(--bg-alt);
+  background: linear-gradient(to bottom, transparent, var(--primary-soft) 30%, var(--primary-soft) 70%, transparent);
 }
 
 .section-head {
-  max-width: 40rem;
+  max-width: 44rem;
   margin-bottom: 3rem;
 }
+
+/* "01 // About" marker with a blinking block */
 .eyebrow {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--primary);
-  margin-bottom: 0.75rem;
+  text-shadow: var(--glow-text);
+  margin-bottom: 0.9rem;
+}
+.eyebrow::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  box-shadow: var(--glow);
+  animation: blink 1.2s steps(1) infinite;
+}
+.eyebrow::after {
+  content: '';
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, currentColor, transparent);
 }
 .eyebrow--light {
-  color: #7dd3fc;
+  color: #00e5ff;
 }
+
 .section-title {
-  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  text-transform: uppercase;
 }
 .section-sub {
-  margin-top: 0.75rem;
+  margin-top: 0.9rem;
   color: var(--text-muted);
-  font-size: 1.05rem;
+  font-size: 0.95rem;
 }
 .text-primary {
   color: var(--primary);
+  text-shadow: var(--glow-text);
+}
+
+/* HUD frame: four corner brackets drawn with gradients */
+.hud-frame {
+  position: relative;
+}
+.hud-frame::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  z-index: 2;
+  --c: var(--primary);
+  --l: 14px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) 2px,
+    linear-gradient(var(--c), var(--c)) top left / 2px var(--l),
+    linear-gradient(var(--c), var(--c)) top right / var(--l) 2px,
+    linear-gradient(var(--c), var(--c)) top right / 2px var(--l),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) 2px,
+    linear-gradient(var(--c), var(--c)) bottom left / 2px var(--l),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) 2px,
+    linear-gradient(var(--c), var(--c)) bottom right / 2px var(--l);
+  background-repeat: no-repeat;
+  opacity: 0.85;
+  transition: opacity var(--dur) var(--ease);
 }
 
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   padding: 0.8rem 1.4rem;
-  border-radius: 10px;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   border: 1px solid transparent;
   min-height: 44px;
   transition:
@@ -189,24 +289,31 @@ button {
 .btn--primary {
   background: var(--primary);
   color: var(--on-primary);
-  box-shadow: 0 4px 12px rgba(3, 105, 161, 0.25);
+  box-shadow: var(--glow);
 }
 .btn--primary:hover {
   background: var(--primary-hover);
+  box-shadow: 0 0 22px rgba(0, 229, 255, 0.55);
 }
 .btn--ghost {
-  background: var(--surface);
-  border-color: var(--border);
-  color: var(--text);
+  background: transparent;
+  border-color: var(--line);
+  color: var(--primary);
 }
 .btn--ghost:hover {
-  border-color: var(--text);
+  background: var(--primary-soft);
+  box-shadow: var(--glow);
 }
 .btn--sm {
   padding: 0.5rem 1rem;
   min-height: 40px;
-  font-size: 0.875rem;
-  box-shadow: none;
+  font-size: 0.75rem;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 /* scroll reveal */
@@ -235,13 +342,13 @@ button {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    animation: none !important;
   }
 }
 
 @media (max-width: 860px) {
   .section {
-    padding: 72px 0;
+    padding: 76px 0;
   }
 }
 

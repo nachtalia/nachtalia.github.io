@@ -7,13 +7,13 @@ import SocialIcon from './SocialIcon.vue'
   <section id="projects" class="section section--alt">
     <div class="container">
       <div class="section-head" v-reveal>
-        <p class="eyebrow">Projects</p>
+        <p class="eyebrow">03 // Projects</p>
         <h2 class="section-title">Selected work</h2>
         <p class="section-sub">Recent full-stack systems alongside academic and team projects in inventory, e-commerce, scheduling and education.</p>
       </div>
 
       <div class="projects">
-        <article v-for="(p, i) in projects" :key="p.title" class="project" v-reveal="(i % 3) * 80">
+        <article v-for="(p, i) in projects" :key="p.title" class="project hud-frame" v-reveal="(i % 3) * 80">
           <div class="project__media" :class="{ 'project__media--cover': !p.image }">
             <img v-if="p.image" :src="p.image" :alt="`Screenshot of ${p.title}`" loading="lazy" />
             <div v-else class="cover" aria-hidden="true">
@@ -50,13 +50,13 @@ import SocialIcon from './SocialIcon.vue'
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--surface);
-  overflow: hidden;
-  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .project:hover {
-  box-shadow: var(--shadow-lg);
+  border-color: var(--line);
+  box-shadow: var(--glow-box);
   transform: translateY(-4px);
 }
 .project__media {
@@ -79,8 +79,10 @@ import SocialIcon from './SocialIcon.vue'
 }
 .project__media--cover {
   background:
-    radial-gradient(420px 220px at 100% 0%, rgba(125, 211, 252, 0.3), transparent 60%),
-    linear-gradient(135deg, var(--primary-dark), var(--primary));
+    linear-gradient(rgba(0, 229, 255, 0.08) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(0, 229, 255, 0.08) 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(420px 220px at 100% 0%, rgba(0, 229, 255, 0.25), transparent 60%),
+    #070b12;
 }
 .cover {
   height: 100%;
@@ -102,7 +104,7 @@ import SocialIcon from './SocialIcon.vue'
   place-items: center;
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: #fff;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
 }
@@ -121,12 +123,15 @@ import SocialIcon from './SocialIcon.vue'
   top: 0.75rem;
   right: 0.75rem;
   padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--primary);
-  font-size: 0.72rem;
-  font-weight: 700;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: rgba(5, 8, 14, 0.85);
+  color: #00e5ff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
 }
 .project__body {
   display: flex;
@@ -143,19 +148,21 @@ import SocialIcon from './SocialIcon.vue'
 }
 .project__tags li {
   padding: 0.2rem 0.55rem;
-  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   background: var(--primary-soft);
   color: var(--primary);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 .project h3 {
-  font-size: 1.1rem;
-  letter-spacing: -0.01em;
+  font-size: 1.2rem;
 }
 .project p {
   margin-top: 0.4rem;
-  font-size: 0.925rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
   flex: 1;
 }

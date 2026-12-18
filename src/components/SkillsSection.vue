@@ -6,13 +6,13 @@ import { skills, otherSkills } from '../data/portfolio'
   <section id="skills" class="section">
     <div class="container">
       <div class="section-head" v-reveal>
-        <p class="eyebrow">Skills</p>
+        <p class="eyebrow">02 // Skills</p>
         <h2 class="section-title">Tools I work with</h2>
         <p class="section-sub">A full-stack toolkit centred on the PHP and JavaScript ecosystems.</p>
       </div>
 
       <div class="skills">
-        <div v-for="(s, i) in skills" :key="s.name" class="skill" v-reveal="i * 60">
+        <div v-for="(s, i) in skills" :key="s.name" class="skill hud-frame" v-reveal="i * 60">
           <img :src="s.icon" :alt="''" width="28" height="28" />
           <div>
             <strong>{{ s.name }}</strong>
@@ -43,20 +43,20 @@ import { skills, otherSkills } from '../data/portfolio'
   gap: 1rem;
   padding: 1.25rem 1.5rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--surface);
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 .skill:hover {
-  border-color: var(--primary);
-  box-shadow: var(--shadow-md);
+  border-color: var(--line);
+  box-shadow: var(--glow-box);
   transform: translateY(-2px);
 }
 .skill img {
   width: 44px;
   height: 44px;
   padding: 9px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--icon-tile);
 }
 .skill strong {
@@ -86,7 +86,7 @@ import { skills, otherSkills } from '../data/portfolio'
 }
 .others li {
   padding: 0.35rem 0.8rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--bg-alt);
   font-size: 0.85rem;
   font-weight: 500;
