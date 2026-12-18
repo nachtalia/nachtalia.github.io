@@ -63,7 +63,7 @@ onBeforeUnmount(() => clearTimeout(timer))
             v-for="s in profile.socials"
             :key="s.label"
             :href="s.url"
-            target="_blank"
+            :target="s.url.startsWith('http') ? '_blank' : null"
             rel="noopener"
             :aria-label="s.label"
           >

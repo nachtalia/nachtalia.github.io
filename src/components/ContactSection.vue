@@ -11,16 +11,16 @@ import SocialIcon from './SocialIcon.vue'
           <p class="eyebrow eyebrow--light">05 // Contact</p>
           <h2>Let's build something together.</h2>
           <p class="contact__sub">
-            I'm open to junior developer roles, internships and freelance projects. The fastest way to reach me is
-            through any of the channels below.
+            I'm open to junior developer roles, internships and freelance projects. Email is the fastest way to
+            reach me, or find me on any of the channels below.
           </p>
         </div>
         <div class="contact__links">
-          <a v-for="s in profile.socials" :key="s.label" :href="s.url" target="_blank" rel="noopener" class="contact__link">
+          <a v-for="s in profile.socials" :key="s.label" :href="s.url" :target="s.url.startsWith('http') ? '_blank' : null" rel="noopener" class="contact__link">
             <SocialIcon :name="s.icon" />
             <span>
               <strong>{{ s.label }}</strong>
-              <small>{{ s.url.replace(/^https?:\/\/(www\.)?/, '') }}</small>
+              <small>{{ s.url.replace(/^(https?:\/\/(www\.)?|mailto:)/, '') }}</small>
             </span>
             <SocialIcon name="arrow" class="contact__arrow" />
           </a>

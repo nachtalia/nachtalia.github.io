@@ -13,6 +13,7 @@ export const profile = {
     'On the back end I work mainly with PHP and Laravel; on the front end I use Vue and Quasar to build responsive interfaces. I also hold a TESDA National Certificate II in Computer Systems Servicing, so I am comfortable with hardware, networking and server setup as well.',
   ],
   socials: [
+    { label: 'Email', url: 'mailto:johnvincentparagas04@gmail.com', icon: 'mail' },
     { label: 'GitHub', url: 'https://github.com/nachtalia', icon: 'github' },
     { label: 'Facebook', url: 'https://www.facebook.com/johnvincent.paragas.28', icon: 'facebook' },
   ],
