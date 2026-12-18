@@ -1,0 +1,206 @@
+<script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { profile } from '../data/portfolio'
+
+const links = [
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'certificates', label: 'Certificates' },
+  { id: 'contact', label: 'Contact' },
+]
+
+const active = ref('')
+const scrolled = ref(false)
+const open = ref(false)
+let observer
+
+const onScroll = () => {
+  scrolled.value = window.scrollY > 10
+}
+
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+  observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) active.value = e.target.id
+      })
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  )
+  document.querySelectorAll('main section[id]').forEach((s) => observer.observe(s))
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+  observer?.disconnect()
+})
+</script>
+
+<template>
+  <header class="nav" :class="{ 'nav--scrolled': scrolled || open }">
+    <div class="container nav__inner">
+      <a href="#home" class="nav__brand" @click="open = false">
+        <span class="nav__mark">JV</span>
+        <span>{{ profile.shortName }}</span>
+      </a>
+
+      <button
+        class="nav__toggle"
+        :aria-expanded="open"
+        aria-controls="nav-menu"
+        aria-label="Toggle navigation"
+        @click="open = !open"
+      >
+        <span :class="{ open }"></span>
+      </button>
+
+      <nav id="nav-menu" class="nav__links" :class="{ 'nav__links--open': open }">
+        <a
+          v-for="link in links"
+          :key="link.id"
+          :href="`#${link.id}`"
+          :class="{ active: active === link.id }"
+          @click="open = false"
+        >
+          {{ link.label }}
+        </a>
+        <a href="#contact" class="btn btn--primary btn--sm nav__cta" @click="open = false">Hire me</a>
+      </nav>
+    </div>
+  </header>
+</template>
+
+<style scoped>
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  transition: background 0.25s, box-shadow 0.25s, border-color 0.25s;
+  border-bottom: 1px solid transparent;
+}
+.nav--scrolled {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom-color: var(--border);
+}
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+.nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.nav__mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.nav__links a:not(.btn) {
+  padding: 0.5rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.925rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.2s, background 0.2s;
+}
+.nav__links a:not(.btn):hover {
+  color: var(--text);
+}
+.nav__links a.active {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.nav__cta {
+  margin-left: 0.75rem;
+}
+.nav__toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  position: relative;
+}
+.nav__toggle span,
+.nav__toggle span::before,
+.nav__toggle span::after {
+  position: absolute;
+  left: 10px;
+  width: 20px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.25s, background 0.25s;
+  content: '';
+}
+.nav__toggle span {
+  top: 19px;
+}
+.nav__toggle span::before {
+  left: 0;
+  top: -6px;
+}
+.nav__toggle span::after {
+  left: 0;
+  top: 6px;
+}
+.nav__toggle span.open {
+  background: transparent;
+}
+.nav__toggle span.open::before {
+  transform: translateY(6px) rotate(45deg);
+}
+.nav__toggle span.open::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (max-width: 860px) {
+  .nav__toggle {
+    display: block;
+  }
+  .nav__links {
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.75rem 1.25rem 1.25rem;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    display: none;
+  }
+  .nav__links--open {
+    display: flex;
+  }
+  .nav__links a:not(.btn) {
+    padding: 0.75rem;
+  }
+  .nav__cta {
+    margin: 0.5rem 0 0;
+    justify-content: center;
+  }
+}
+</style>
