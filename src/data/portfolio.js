@@ -46,10 +46,10 @@ export const otherSkills = [
 
 export const projects = [
   {
-    title: 'Point of Sale System',
+    title: "House of A's POS",
     description:
-      'Restaurant POS with a cashier terminal, table management, customer table ordering, inventory, transactions, role-based user management and an audit trail.',
-    stack: ['/icons/quasar.svg', '/icons/vuedotjs.svg', '/icons/javascript.svg'],
+      'Point of sale for a café: cashier register with drink and snack categories, order queue, table ordering, inventory, transactions, role-based staff accounts and an audit trail.',
+    image: '/images/projects/house-of-as.jpg',
     tags: ['Quasar', 'Vue 3', 'Firebase'],
     year: '2026',
     recent: true,
@@ -57,7 +57,17 @@ export const projects = [
     linkLabel: 'View on GitHub',
   },
   {
+    title: 'Bigasan POS',
+    description:
+      'Point of sale and inventory for rice retail and wholesale: sell by kilo or sack, multi-branch stock, customer credit (utang), receipts, sales voids and an owner dashboard with gross profit.',
+    image: '/images/projects/bigasan-pos.jpg',
+    tags: ['Quasar', 'Vue 3', 'Firebase'],
+    year: '2026',
+    recent: true,
+  },
+  {
     title: 'Gapan City College SIS',
+    image: '/images/projects/gcc-sis.jpg',
     description:
       'Student Information System covering admissions, enrollment, curriculum, classes, academic periods, employees and announcements, with PDF/Excel exports and email notifications.',
     stack: ['/icons/quasar.svg', '/icons/nodedotjs.svg', '/icons/vuedotjs.svg'],
@@ -65,17 +75,6 @@ export const projects = [
     year: '2025',
     recent: true,
     link: 'https://github.com/nachtalia/SIS',
-    linkLabel: 'View on GitHub',
-  },
-  {
-    title: 'Student Grading System',
-    description:
-      'Grade management system for teachers and students — sections, subjects, per-period grades and computed averages, with a separate student login.',
-    stack: ['/icons/laravel.svg', '/icons/vuedotjs.svg', '/icons/php.svg'],
-    tags: ['Laravel', 'Vue', 'Inertia'],
-    year: '2025',
-    recent: true,
-    link: 'https://github.com/nachtalia/research',
     linkLabel: 'View on GitHub',
   },
   {

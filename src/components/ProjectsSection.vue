@@ -119,7 +119,7 @@ import SocialIcon from './SocialIcon.vue'
 .project__badge {
   position: absolute;
   top: 0.75rem;
-  left: 0.75rem;
+  right: 0.75rem;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
   background: #fff;
