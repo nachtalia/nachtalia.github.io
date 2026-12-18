@@ -19,7 +19,7 @@ export const profile = {
 }
 
 export const stats = [
-  { value: '6+', label: 'Projects built' },
+  { value: '9+', label: 'Projects built' },
   { value: 'NC II', label: 'TESDA certified' },
   { value: '6', label: 'Core technologies' },
 ]
@@ -45,6 +45,39 @@ export const otherSkills = [
 ]
 
 export const projects = [
+  {
+    title: 'Point of Sale System',
+    description:
+      'Restaurant POS with a cashier terminal, table management, customer table ordering, inventory, transactions, role-based user management and an audit trail.',
+    stack: ['/icons/quasar.svg', '/icons/vuedotjs.svg', '/icons/javascript.svg'],
+    tags: ['Quasar', 'Vue 3', 'Firebase'],
+    year: '2026',
+    recent: true,
+    link: 'https://github.com/nachtalia/POS',
+    linkLabel: 'View on GitHub',
+  },
+  {
+    title: 'Gapan City College SIS',
+    description:
+      'Student Information System covering admissions, enrollment, curriculum, classes, academic periods, employees and announcements, with PDF/Excel exports and email notifications.',
+    stack: ['/icons/quasar.svg', '/icons/nodedotjs.svg', '/icons/vuedotjs.svg'],
+    tags: ['Quasar', 'Node.js', 'Express', 'MongoDB'],
+    year: '2025',
+    recent: true,
+    link: 'https://github.com/nachtalia/SIS',
+    linkLabel: 'View on GitHub',
+  },
+  {
+    title: 'Student Grading System',
+    description:
+      'Grade management system for teachers and students — sections, subjects, per-period grades and computed averages, with a separate student login.',
+    stack: ['/icons/laravel.svg', '/icons/vuedotjs.svg', '/icons/php.svg'],
+    tags: ['Laravel', 'Vue', 'Inertia'],
+    year: '2025',
+    recent: true,
+    link: 'https://github.com/nachtalia/research',
+    linkLabel: 'View on GitHub',
+  },
   {
     title: 'Clinic Sales and Inventory System',
     description: 'Integrated system for tracking clinic sales, stock levels and inventory movement.',

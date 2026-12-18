@@ -10,8 +10,9 @@ import SiteFooter from './components/SiteFooter.vue'
 </script>
 
 <template>
+  <a href="#main" class="skip-link">Skip to main content</a>
   <NavBar />
-  <main>
+  <main id="main" tabindex="-1">
     <HeroSection />
     <AboutSection />
     <SkillsSection />

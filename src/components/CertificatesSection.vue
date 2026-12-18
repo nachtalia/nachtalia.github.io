@@ -78,14 +78,14 @@ onBeforeUnmount(() => {
   flex-direction: column;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 12px;
   background: #fff;
   overflow: hidden;
   text-align: left;
   font: inherit;
   color: inherit;
   cursor: zoom-in;
-  transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .cert:hover {
   box-shadow: var(--shadow-md);
@@ -98,9 +98,15 @@ onBeforeUnmount(() => {
   background: var(--bg-alt);
   border-bottom: 1px solid var(--border);
 }
+.cert__thumb {
+  position: relative;
+  overflow: hidden;
+}
 .cert__thumb img {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 1rem;
+  width: calc(100% - 2rem);
+  height: calc(100% - 2rem);
   object-fit: contain;
   filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.12));
 }
@@ -180,7 +186,7 @@ onBeforeUnmount(() => {
 }
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.2s;
+  transition: opacity var(--dur) var(--ease);
 }
 .fade-enter-from,
 .fade-leave-to {

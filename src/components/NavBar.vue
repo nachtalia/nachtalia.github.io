@@ -67,7 +67,7 @@ onBeforeUnmount(() => {
         >
           {{ link.label }}
         </a>
-        <a href="#contact" class="btn btn--primary btn--sm nav__cta" @click="open = false">Hire me</a>
+        <a href="#contact" class="btn btn--ghost btn--sm nav__cta" @click="open = false">Hire me</a>
       </nav>
     </div>
   </header>
@@ -78,7 +78,7 @@ onBeforeUnmount(() => {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  transition: background 0.25s, box-shadow 0.25s, border-color 0.25s;
+  transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
   border-bottom: 1px solid transparent;
 }
 .nav--scrolled {
@@ -105,7 +105,8 @@ onBeforeUnmount(() => {
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: var(--primary);
+  background: var(--primary-dark);
+  font-family: var(--font-heading);
   color: #fff;
   font-size: 0.8rem;
   letter-spacing: 0.02em;
@@ -121,7 +122,7 @@ onBeforeUnmount(() => {
   font-size: 0.925rem;
   font-weight: 500;
   color: var(--text-muted);
-  transition: color 0.2s, background 0.2s;
+  transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
 }
 .nav__links a:not(.btn):hover {
   color: var(--text);
@@ -135,8 +136,8 @@ onBeforeUnmount(() => {
 }
 .nav__toggle {
   display: none;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 0;
   background: none;
   cursor: pointer;
@@ -146,16 +147,16 @@ onBeforeUnmount(() => {
 .nav__toggle span::before,
 .nav__toggle span::after {
   position: absolute;
-  left: 10px;
+  left: 12px;
   width: 20px;
   height: 2px;
   background: var(--text);
   border-radius: 2px;
-  transition: transform 0.25s, background 0.25s;
+  transition: transform var(--dur) var(--ease), background var(--dur) var(--ease);
   content: '';
 }
 .nav__toggle span {
-  top: 19px;
+  top: 21px;
 }
 .nav__toggle span::before {
   left: 0;

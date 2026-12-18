@@ -37,9 +37,9 @@ import SocialIcon from './SocialIcon.vue'
   gap: 3rem;
   align-items: center;
   padding: 3.5rem;
-  border-radius: 24px;
+  border-radius: 16px;
   background:
-    radial-gradient(600px 300px at 100% 0%, rgba(255, 255, 255, 0.12), transparent 60%),
+    radial-gradient(600px 300px at 100% 0%, rgba(56, 189, 248, 0.22), transparent 60%),
     var(--primary-dark);
   color: #fff;
 }
@@ -62,11 +62,11 @@ import SocialIcon from './SocialIcon.vue'
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.25rem;
-  border-radius: 14px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #fff;
-  transition: background 0.2s, transform 0.2s;
+  transition: background var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 .contact__link:hover {
   background: rgba(255, 255, 255, 0.16);

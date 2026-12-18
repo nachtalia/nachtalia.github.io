@@ -117,13 +117,13 @@ h1 {
 .hero__socials a {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: #fff;
   color: var(--text-muted);
-  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 .hero__socials a:hover {
   color: var(--primary);
@@ -142,7 +142,7 @@ h1 {
 }
 .hero__photo {
   aspect-ratio: 4 / 5;
-  border-radius: 24px;
+  border-radius: 16px;
   overflow: hidden;
   box-shadow: var(--shadow-lg);
   background: #1a1a1a;
@@ -163,7 +163,7 @@ h1 {
   padding: 0.85rem 1.1rem;
   background: #fff;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow: var(--shadow-md);
 }
 .hero__card svg {
@@ -188,7 +188,7 @@ h1 {
   grid-template-columns: repeat(3, 1fr);
   margin-top: 4.5rem;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 12px;
   background: #fff;
   overflow: hidden;
 }
@@ -201,6 +201,7 @@ h1 {
   border-left: 1px solid var(--border);
 }
 .hero__stats dd {
+  font-family: var(--font-heading);
   font-size: 1.75rem;
   font-weight: 700;
   letter-spacing: -0.02em;
